@@ -114,8 +114,10 @@ from huaweicloudsdkram.v1 import (
 from huaweicloudsdkrds.v3 import RdsClient, ListInstancesRequest as RdsListInstancesRequest
 from huaweicloudsdkgaussdbfornosql.v3 import (
     GaussDBforNoSQLClient, ListInstancesRequest as GeminiDBListInstancesRequest)
+from huaweicloudsdkgaussdb.v3 import GaussDBClient, ListGaussMySqlInstancesRequest
 from huaweicloudsdkrds.v3.region.rds_region import RdsRegion
 from huaweicloudsdkgaussdbfornosql.v3.region.gaussdbfornosql_region import GaussDBforNoSQLRegion
+from huaweicloudsdkgaussdb.v3.region.gaussdb_region import GaussDBRegion
 from huaweicloudsdkram.v1.region.ram_region import RamRegion
 from huaweicloudsdkrocketmq.v2 import (
     RocketMQClient, ListInstancesRequest as RocketMQListInstancesRequest
@@ -579,6 +581,13 @@ class Session:
                 .with_region(GaussDBforNoSQLRegion.value_of(self.region))
                 .build()
             )
+        elif service == "gaussdb" or service == "taurusdb":
+            client = (
+                GaussDBClient.new_builder()
+                .with_credentials(credentials)
+                .with_region(GaussDBRegion.value_of(self.region))
+                .build()
+            )
         elif service == 'aom':
             client = (
                 AomClient.new_builder()
@@ -807,6 +816,8 @@ class Session:
             request = RdsListInstancesRequest()
         elif service == 'geminidb':
             request = GeminiDBListInstancesRequest()
+        elif service == 'gaussdb' or service == 'taurusdb':
+            request = ListGaussMySqlInstancesRequest()
         elif service == 'eg':
             request = ListSubscriptionsRequest()
         elif service == 'aom':
